@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Smart Todo Manager{% endblock %}
+
+{% block content %}
+<div class="layout-wrapper">
+    <div class="content-wrapper">
+        <div class="main-content">
+            <h2 class="fw-bold mb-4">User Profile</h2>
+            
+            <div class="row">
+                <div class="col-md-8 col-lg-6">
+                    <div class="glass-card p-5">
+                        <div class="text-center mb-5">
+                            <div class="avatar-initial rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3 shadow-lg" style="width: 100px; height: 100px; font-size: 3rem;">
+                                {{ user.firstname[0] }}
+                            </div>
+                            <h4 class="fw-bold mb-0">{{ user.firstname }} {{ user.lastname }}</h4>
+                            <p class="text-muted">@{{ user.username }}</p>
+                        </div>
+                        
+                        <form action="{{ url_for('profile') }}" method="POST">
+                            <h5 class="fw-bold mb-3 border-bottom pb-2">Personal Information</h5>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">First Name</label>
+                                    <input type="text" class="form-control" name="firstname" value="{{ user.firstname }}" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Last Name</label>
+                                    <input type="text" class="form-control" name="lastname" value="{{ user.lastname }}" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label text-muted">Email Address</label>
+                                <input type="email" class="form-control" value="{{ user.email }}" disabled>
+                                <small class="text-muted"><i class="bi bi-info-circle me-1"></i>Email cannot be changed.</small>
+                            </div>
+                            
+                            <h5 class="fw-bold mb-3 border-bottom pb-2 mt-5">Security</h5>
+                            <div class="mb-3">
+                                <label class="form-label text-muted">Current Password</label>
+                                <input type="password" class="form-control" name="current_password" placeholder="Leave blank if not changing">
+                            </div>
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">New Password</label>
+                                    <input type="password" class="form-control" name="new_password">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label text-muted">Confirm New Password</label>
+                                    <input type="password" class="form-control" name="confirm_new_password">
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid mt-5">
+                                <button type="submit" class="btn btn-primary"><i class="bi bi-save me-2"></i>Save Changes</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

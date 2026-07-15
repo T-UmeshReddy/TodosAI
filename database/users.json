@@ -1,0 +1,10 @@
+[
+    {
+        "firstname": "Test",
+        "lastname": "User",
+        "username": "testuser",
+        "email": "test@example.com",
+        "password": "pbkdf2:sha256:260000$sk0XVgsoicCMeWRH$bf733ad865d9009306b447c022cc797ceace14f56b4d52e377aa8528baa84265",
+        "id": 1
+    }
+]

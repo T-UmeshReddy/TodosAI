@@ -1,0 +1,10 @@
+Flask
+Werkzeug
+gunicorn
+itsdangerous
+click
+Jinja2
+MarkupSafe
+blinker
+python-dotenv
+email-validator

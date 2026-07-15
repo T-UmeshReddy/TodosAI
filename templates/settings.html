@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+
+{% block title %}Settings - Smart Todo Manager{% endblock %}
+
+{% block content %}
+<div class="layout-wrapper">
+    <div class="content-wrapper">
+        <div class="main-content">
+            <h2 class="fw-bold mb-4">Preferences</h2>
+            
+            <div class="row">
+                <div class="col-md-8 col-lg-6">
+                    <div class="glass-card p-5">
+                        <div class="d-flex align-items-center mb-4">
+                            <div class="bg-primary bg-opacity-10 p-3 rounded-circle text-primary me-3">
+                                <i class="bi bi-palette fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1">Appearance</h5>
+                                <p class="text-muted mb-0 small">Customize how Smart Todo Manager looks on your device.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 border rounded mb-5">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold mb-1">Dark Mode</h6>
+                                    <p class="text-muted mb-0 small">Toggle dark theme for easier reading in low light.</p>
+                                </div>
+                                <div class="form-check form-switch fs-4">
+                                    <!-- Use the existing global theme toggle id but adapted for a switch if preferred. For simplicity, we just provide an alternative button. -->
+                                    <button class="btn btn-outline-primary" onclick="document.getElementById('theme-toggle').click()">Toggle Theme</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-center mb-4 border-top pt-5">
+                            <div class="bg-danger bg-opacity-10 p-3 rounded-circle text-danger me-3">
+                                <i class="bi bi-shield-lock fs-4"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold mb-1 text-danger">Danger Zone</h5>
+                                <p class="text-muted mb-0 small">Irreversible and destructive actions.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-4 border border-danger border-opacity-50 rounded bg-danger bg-opacity-10">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="fw-bold mb-1 text-danger">Delete Account</h6>
+                                    <p class="text-muted mb-0 small">Permanently remove your account and all data.</p>
+                                </div>
+                                <button class="btn btn-danger" onclick="alert('This feature is disabled in demo mode.');">Delete</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
